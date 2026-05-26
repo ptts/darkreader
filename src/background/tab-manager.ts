@@ -8,6 +8,7 @@ import {getURLHostOrProtocol} from '../utils/url';
 import IconManager from './icon-manager';
 
 import {makeFirefoxHappy} from './make-firefox-happy';
+import {getSystemColorScheme} from './offscreen';
 import {ASSERT, logInfo, logWarn} from './utils/log';
 import type {FileLoader} from './utils/network';
 import {createFileLoader} from './utils/network';
@@ -302,10 +303,28 @@ export default class TabManager {
     private static onColorSchemeMessage(message: MessageCStoBG, sender: chrome.runtime.MessageSender) {
         ASSERT('TabManager.onColorSchemeMessage is set', () => Boolean(TabManager.onColorSchemeChange));
 
+        if (__CHROMIUM_MV3__) {
+            // The service worker has no DOM, so it cannot read the system color scheme.
+            // Reports from the extension's own pages — the offscreen document and the
+            // System mode UI — are authoritative and applied directly. A report from a
+            // web page is only a hint that the scheme may have changed: its value can be
+            // wrong (a tab inside a Document Picture-in-Picture window reports dark on a
+            // light system), so we read the real value from the offscreen document.
+            // https://github.com/darkreader/darkreader/issues/14138
+            if (sender.url?.startsWith(chrome.runtime.getURL(''))) {
+                TabManager.onColorSchemeChange(message.data.isDark);
+            } else {
+                getSystemColorScheme().then((isDark) => {
+                    if (isDark !== null) {
+                        TabManager.onColorSchemeChange(isDark);
+                    }
+                });
+            }
+            return;
+        }
+
         // We honor only messages which come from tab's top frame
         // because sub-frames color scheme can be overridden by style with prefers-color-scheme
-        // TODO(MV3): instead of dropping these messages, consider making a query to an authoritative source
-        // like offscreen document
         if (sender && sender.frameId === 0) {
             TabManager.onColorSchemeChange(message.data.isDark);
         }

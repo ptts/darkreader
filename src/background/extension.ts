@@ -22,6 +22,7 @@ import IconManager from './icon-manager';
 import type {ExtensionAdapter} from './messenger';
 import Messenger from './messenger';
 import Newsmaker from './newsmaker';
+import {setupSystemColorWatcher} from './offscreen';
 import TabManager from './tab-manager';
 import UIHighlights from './ui-highlights';
 import UserStorage from './user-storage';
@@ -164,6 +165,9 @@ export class Extension {
             }
             case AutomationMode.SYSTEM:
                 if (__CHROMIUM_MV3__) {
+                    // The service worker cannot read the system color scheme itself,
+                    // so an offscreen document watches it and reports changes.
+                    setupSystemColorWatcher();
                     isAutoDark = Extension.wasLastColorSchemeDark;
                     if (Extension.wasLastColorSchemeDark === null) {
                         logWarn('System color scheme is unknown. Defaulting to Dark.');

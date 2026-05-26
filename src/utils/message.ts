@@ -40,6 +40,10 @@ export enum DebugMessageTypeBGtoCS {
     RELOAD = 'debug-bg-cs-reload'
 }
 
+export enum MessageTypeBGtoOffscreen {
+    GET_COLOR_SCHEME = 'bg-offscreen-get-color-scheme'
+}
+
 export enum MessageTypeCStoBG {
     COLOR_SCHEME_CHANGE = 'cs-bg-color-scheme-change',
     DARK_THEME_DETECTED = 'cs-bg-dark-theme-detected',

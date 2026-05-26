@@ -2,7 +2,7 @@ import type {FilterMode} from './generators/css-filter';
 import type {ThemeEngine} from './generators/theme-engines';
 import type {AutomationMode} from './utils/automation';
 import type {ParsedColorSchemeConfig} from './utils/colorscheme-parser';
-import type {DebugMessageTypeBGtoCS, DebugMessageTypeBGtoUI, DebugMessageTypeCStoBG, MessageTypeBGtoCS, MessageTypeBGtoUI, MessageTypeCStoBG, MessageTypeCStoUI, MessageTypeUItoBG, MessageTypeUItoCS} from './utils/message';
+import type {DebugMessageTypeBGtoCS, DebugMessageTypeBGtoUI, DebugMessageTypeCStoBG, MessageTypeBGtoCS, MessageTypeBGtoOffscreen, MessageTypeBGtoUI, MessageTypeCStoBG, MessageTypeCStoUI, MessageTypeUItoBG, MessageTypeUItoCS} from './utils/message';
 
 export type ColorScheme = 'dark' | 'light';
 
@@ -171,6 +171,10 @@ export interface MessageUItoBG {
 export interface MessageBGtoUI {
     type: MessageTypeBGtoUI;
     data?: any;
+}
+
+export interface MessageBGtoOffscreen {
+    type: MessageTypeBGtoOffscreen;
 }
 
 export interface DebugMessageBGtoCS {

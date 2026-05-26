@@ -48,6 +48,12 @@ const jsEntries = [
         platform: PLATFORM.CHROMIUM_MV3,
     },
     {
+        src: 'src/offscreen/index.ts',
+        dest: 'offscreen/index.js',
+        reloadType: reload.FULL,
+        platform: PLATFORM.CHROMIUM_MV3,
+    },
+    {
         src: 'src/ui/devtools/index.tsx',
         dest: 'ui/devtools/index.js',
         reloadType: reload.UI,
